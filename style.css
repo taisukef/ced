@@ -105,7 +105,8 @@ main { max-width: 1400px; margin: 0 auto; padding: 12px 20px 40px; }
   aspect-ratio: 2 / 1; background: var(--line) center / cover no-repeat;
   display: flex; align-items: center; justify-content: center; color: var(--mute); font-size: 28px;
 }
-.post .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.post .thumb { position: relative; overflow: hidden; }
+.post .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .post .body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
 .post .meta { font-size: 11px; color: var(--mute); display: flex; gap: 8px; }
 .post h2 { font-size: 15px; line-height: 1.45; margin: 0; }

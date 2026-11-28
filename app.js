@@ -78,8 +78,9 @@ const snippet = (p, words) => {
 
 // ---------- render ----------
 const card = (p, words) => {
-  const thumb = p.img
-    ? `<div class="thumb"><img src="${esc(p.img)}" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div>`
+  const imgs = p.imgs || (p.img ? [p.img] : []);
+  const thumb = imgs.length
+    ? `<div class="thumb"><img src="${esc(imgs[0])}" data-alt="${esc(imgs.slice(1).join(" "))}" crossorigin="anonymous" alt="" loading="lazy" decoding="async"></div>`
     : `<div class="thumb">創</div>`;
   const tags = p.tags.slice(0, 5).map((t) => `<span class="tag" data-tag="${esc(t)}">#${hl(t)}</span>`).join("");
   return `<a class="post" href="${BASE}${p.id}" target="_blank" rel="noopener">
@@ -223,6 +224,25 @@ const bind = () => {
     e.preventDefault();
     toggleTag(t.dataset.tag);
   });
+  // 画像読み込み失敗時: CORS なしで再試行 → 次の候補 → 「創」表示
+  // (crossorigin は COEP 環境用。CORS 非対応サーバーの画像は非 COEP 環境でのみ表示)
+  document.addEventListener("error", (e) => {
+    const img = e.target;
+    if (img.tagName !== "IMG" || !img.closest(".thumb")) return;
+    const alt = (img.dataset.alt || "").split(" ").filter(Boolean);
+    if (img.crossOrigin !== null) {
+      img.removeAttribute("crossorigin");
+      img.src = img.src;
+    } else if (alt.length) {
+      img.dataset.alt = alt.slice(1).join(" ");
+      img.crossOrigin = "anonymous";
+      img.src = alt[0];
+    } else {
+      const t = img.parentNode;
+      img.remove();
+      t.textContent = "創";
+    }
+  }, true);
   document.addEventListener("keydown", (e) => {
     if (e.key === "/" && document.activeElement !== $("q")) { e.preventDefault(); $("q").focus(); }
   });

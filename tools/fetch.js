@@ -100,9 +100,22 @@ const redact = (s) => s
   .replace(/\bAKIA[0-9A-Z]{16}\b/g, "AKIA***")
   .replace(/\bAIza[0-9A-Za-z_-]{35}\b/g, "AIza***");
 
-const firstImg = (html) => {
-  const m = html.match(/<img[^>]+src=["']?([^"'\s>]+)/i);
-  return m ? m[1] : "";
+// 本文中の画像URL候補（絶対URL化、元ブログでも404の img-service は後回し）
+const imgCandidates = (id, main, html) => {
+  const list = [];
+  if (main) list.push(main);
+  for (const m of html.matchAll(/<img[^>]+?src=["']?([^"'\s>]+)/gi)) list.push(m[1]);
+  const abs = [];
+  for (const u of list) {
+    try {
+      let a = new URL(u.replace(/&amp;/g, "&"), BASE + id).href;
+      if (!/^https?:/.test(a)) continue;
+      a = a.replace(/^http:\/\/(fukuno\.jig\.jp|img\.fukuno\.com|img\.sabae\.cc)\//, "https://$1/");
+      if (!abs.includes(a)) abs.push(a);
+    } catch { /* ignore */ }
+  }
+  const dead = (u) => /\/img-service\//.test(u);
+  return [...abs.filter((u) => !dead(u)), ...abs.filter(dead)].slice(0, 4);
 };
 
 const fetchPost = async (id) => {
@@ -121,7 +134,7 @@ const fetchPost = async (id) => {
         date: String(d.date || "").slice(0, 10),
         title: redact(d.title || ""),
         tags: String(d.tags || "").split(/\s+/).filter(Boolean).map((t) => t.replace(/^#/, "")),
-        img: d.img || firstImg(body),
+        imgs: imgCandidates(id, d.img, body),
         text: redact(htmlToText(body)),
       };
     } catch (e) {
