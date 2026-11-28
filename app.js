@@ -143,11 +143,7 @@ const renderStatus = () => {
     ? `<b>${results.length.toLocaleString()}</b> 件 / 全 ${total.toLocaleString()} 記事`
     : `全 <b>${total.toLocaleString()}</b> 記事（${posts.at(-1)?.date} 〜 ${posts[0]?.date}）`;
   if (state.year) s += `・${state.year}年`;
-  if (filtered) s += `<button id="clear">条件をクリア</button>`;
   $("status").innerHTML = s;
-  $("clear")?.addEventListener("click", () => {
-    state.q = ""; state.year = ""; $("q").value = ""; render();
-  });
 };
 
 const renderYears = () => {
