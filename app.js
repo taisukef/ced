@@ -182,10 +182,12 @@ const renderTags = () => {
 // ---------- interactions ----------
 const toggleTag = (t) => {
   const key = "#" + norm(t);
+  // タグは単一選択: 選んだタグだけに切り替え（選択中のタグなら解除）。通常の検索語は残す
   const parts = state.q.split(/\s+/).filter(Boolean);
-  const i = parts.findIndex((x) => norm(x) === key);
-  if (i >= 0) parts.splice(i, 1); else parts.push("#" + t);
-  state.q = parts.join(" ");
+  const selected = parts.some((x) => norm(x) === key);
+  const words = parts.filter((x) => !(x.startsWith("#") && x.length > 1));
+  if (!selected) words.push("#" + t);
+  state.q = words.join(" ");
   $("q").value = state.q;
   render();
   window.scrollTo({ top: 0 });
