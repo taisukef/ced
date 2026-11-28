@@ -103,7 +103,7 @@ main { max-width: 1400px; margin: 0 auto; padding: 12px 20px 40px; }
 .post:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.10); }
 .post .thumb {
   aspect-ratio: 2 / 1; background: var(--line) center / cover no-repeat;
-  display: flex; align-items: center; justify-content: center; color: var(--mute); font-size: 28px;
+  display: flex; align-items: center; justify-content: center; color: var(--mute); font-size: 24px; letter-spacing: .08em;
 }
 .post .thumb { position: relative; overflow: hidden; }
 .post .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -125,7 +125,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
   align-items: center; gap: 12px; padding: 6px 0;
 }
 .list .post:hover { transform: none; box-shadow: none; background: var(--card); }
-.list .post .thumb { width: 96px; flex: none; border-radius: 6px; overflow: hidden; font-size: 16px; }
+.list .post .thumb { width: 96px; flex: none; border-radius: 6px; overflow: hidden; font-size: 13px; letter-spacing: 0; }
 .list .post .body { padding: 0; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
 .list .post .meta { flex: none; width: 92px; }
 .list .post h2 { font-size: 14.5px; flex: 1 1 300px; }
@@ -142,7 +142,7 @@ footer { text-align: center; font-size: 12px; color: var(--mute); padding: 30px 
   .overview, main, .status { padding-left: 12px; padding-right: 12px; }
   .searchbar { min-width: 100%; flex-wrap: wrap; }
   #q { flex-basis: 100%; }
-  .list .post .thumb { width: 64px; }
+  .list .post .thumb { width: 64px; font-size: 10px; }
   .list .post .meta { width: auto; }
   .list .post .snip { padding-left: 0; }
 }
