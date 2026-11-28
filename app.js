@@ -10,7 +10,6 @@ const state = { q: "", year: "", sort: "new", view: "grid" };
 let posts = [];
 let results = [];
 let shown = 0;
-let lastMonth = "";
 
 // ---------- URL state ----------
 const readURL = () => {
@@ -101,32 +100,19 @@ const renderMore = () => {
   const html = [];
   const end = Math.min(results.length, shown + CHUNK);
   for (let i = shown; i < end; i++) {
-    const p = results[i];
-    const m = p.date.slice(0, 7);
-    if (m !== lastMonth) {
-      lastMonth = m;
-      html.push(`<div class="month">${m.replace("-", "年")}月<small>${monthCount.get(m) || 0}件</small></div>`);
-    }
-    html.push(card(p, curWords));
+    html.push(card(results[i], curWords));
   }
   shown = end;
   list.insertAdjacentHTML("beforeend", html.join(""));
 };
 
-let monthCount = new Map();
 const render = () => {
   writeURL();
   const { r, words } = search();
   results = r;
   curWords = words;
   hlRe = words.length ? new RegExp(words.map((w) => escRe(esc(w))).sort((a, b) => b.length - a.length).join("|"), "gi") : null;
-  monthCount = new Map();
-  for (const p of r) {
-    const m = p.date.slice(0, 7);
-    monthCount.set(m, (monthCount.get(m) || 0) + 1);
-  }
   shown = 0;
-  lastMonth = "";
   const list = $("list");
   list.className = state.view;
   list.innerHTML = "";
